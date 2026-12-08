@@ -36,9 +36,7 @@ const verifyEmail = asyncHandler(async (req, res) => {
 });
 
 const login = asyncHandler(async (req, res) => {
-
     const { user, token } = await loginUser(req.body);
-
     res.cookie("token", token, {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
@@ -77,7 +75,6 @@ const getCurrentUser = asyncHandler(async (req, res) => {
 });
 
 const logout = asyncHandler(async (req, res) => {
-
     res.clearCookie("token", {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",

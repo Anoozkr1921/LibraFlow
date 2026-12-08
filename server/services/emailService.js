@@ -5,10 +5,6 @@ const dueReminderTemplate = require("../templates/dueReminder");
 const overdueEmailTemplate = require("../templates/overdueEmail");
 
 
-// ======================================================
-// SEND VERIFICATION EMAIL
-// ======================================================
-
 const sendVerificationEmail = async (
     name,
     email,
@@ -69,45 +65,33 @@ const sendVerificationEmail = async (
     }
 };
 
-
-// ======================================================
-// SEND DUE REMINDER EMAIL
-// ======================================================
-
 const sendDueReminderEmail = async (
     name,
     email,
     bookTitle,
     dueDate
 ) => {
-
     try {
-
         const response = await axios.post(
             "https://api.brevo.com/v3/smtp/email",
-
             {
                 sender: {
                     name: process.env.EMAIL_FROM_NAME,
                     email: process.env.EMAIL_FROM,
                 },
-
                 to: [
                     {
                         name,
                         email,
                     },
                 ],
-
                 subject: "Library Book Due Reminder",
-
                 htmlContent: dueReminderTemplate(
                     name,
                     bookTitle,
                     dueDate
                 ),
             },
-
             {
                 headers: {
                     "api-key": process.env.BREVO_API_KEY,
@@ -116,7 +100,6 @@ const sendDueReminderEmail = async (
                 },
             }
         );
-
         console.log(
             "Due reminder sent:",
             response.data
@@ -132,11 +115,6 @@ const sendDueReminderEmail = async (
         throw error;
     }
 };
-
-
-// ======================================================
-// SEND OVERDUE EMAIL
-// ======================================================
 
 const sendOverdueEmail = async (
     name,
